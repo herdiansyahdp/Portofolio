@@ -131,7 +131,7 @@
       const email = String(formData.get('email') || '').trim();
       const subject = String(formData.get('subject') || '').trim();
       const message = String(formData.get('message') || '').trim();
-      const destination = 'nama@email.com'; // TODO: ganti dengan email kamu.
+      const destination = 'herdiansyahdp99@gmail.com';
       const mailSubject = encodeURIComponent(`[Portfolio] ${subject}`);
       const mailBody = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\n${message}`);
       const status = document.getElementById('formStatus');

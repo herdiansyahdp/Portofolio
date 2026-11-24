@@ -107,12 +107,12 @@
   const certModal = document.getElementById('certModal');
   if (certModal) {
     certModal.addEventListener('show.bs.modal', (event) => {
-      const button = event.relatedTarget;
-      if (!button) return;
-      const title = button.getAttribute('data-cert-title') || 'Pratinjau Sertifikat';
-      const issuer = button.getAttribute('data-cert-issuer') || 'Penerbit';
-      const date = button.getAttribute('data-cert-date') || '';
-      const img = button.getAttribute('data-cert-img') || 'assets/img/logo.svg';
+      const trigger = event.relatedTarget?.closest('[data-cert-img]') || event.relatedTarget;
+      if (!trigger) return;
+      const title = trigger.getAttribute('data-cert-title') || 'Pratinjau Sertifikat';
+      const issuer = trigger.getAttribute('data-cert-issuer') || 'Penerbit';
+      const date = trigger.getAttribute('data-cert-date') || '';
+      const img = trigger.getAttribute('data-cert-img') || 'assets/img/logo.svg';
 
       const titleEl = certModal.querySelector('#certModalLabel');
       const issuerEl = certModal.querySelector('#certModalIssuer');
@@ -121,15 +121,25 @@
 
       if (titleEl) titleEl.textContent = title;
       if (issuerEl) issuerEl.textContent = issuer.toUpperCase();
-      if (dateEl) dateEl.textContent = date ? `Diterbitkan: ${date} · Format dokumen lokal` : 'Format dokumen lokal';
+      if (dateEl) dateEl.textContent = date ? `Diterbitkan: ${date}` : 'Format dokumen lokal';
       if (imgEl) {
         imgEl.src = img;
         imgEl.alt = `Sertifikat ${title}`;
       }
     });
+
+    document.querySelectorAll('.cert-card').forEach((card) => {
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const modalInstance = bootstrap.Modal.getOrCreateInstance(certModal);
+          modalInstance.show(card);
+        }
+      });
+    });
   }
 
-  // 6. Salin email ke clipboard. Ganti alamat contoh di kontak.html.
+  // 7. Salin email ke clipboard. Ganti alamat contoh di kontak.html.
   document.querySelectorAll('[data-copy-email]').forEach((button) => {
     button.addEventListener('click', async () => {
       const email = button.dataset.copyEmail;
@@ -143,7 +153,7 @@
     });
   });
 
-  // 7. Form kontak hanya menyiapkan email; tidak mengirim ke server/database.
+  // 8. Form kontak hanya menyiapkan email; tidak mengirim ke server/database.
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', (event) => {
@@ -166,7 +176,7 @@
     });
   }
 
-  // 8. Indikator progress scroll di bagian atas halaman.
+  // 9. Indikator progress scroll di bagian atas halaman.
   const progress = document.getElementById('topProgress');
   if (progress) {
     const updateProgress = () => {

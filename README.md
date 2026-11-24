@@ -20,7 +20,8 @@ Untuk hosting statis seperti GitHub Pages atau Vercel, file HTML/CSS/JS ini bisa
 - Navbar responsif Bootstrap.
 - Tombol dark/light mode; pilihan disimpan di `localStorage` browser.
 - Animasi teks singkat di halaman beranda.
-- Filter kategori proyek di `blog.html`.
+- Filter kategori (Semua, Proyek, Sertifikat) di `blog.html`.
+- Modal pratinjau dokumen sertifikat di `blog.html`.
 - Tombol salin email di halaman kontak.
 - Form kontak dengan validasi browser yang menyiapkan draft email.
 - Progress bar saat halaman di-scroll.

@@ -87,7 +87,7 @@
     const filterProjects = (category) => {
       let visible = 0;
       projectItems.forEach((item) => {
-        const show = category === 'all' || item.dataset.category === category;
+        const show = category === 'all' || item.dataset.category === category || (category === 'project' && item.dataset.category === 'coursework');
         item.hidden = !show;
         if (show) visible += 1;
       });
@@ -101,6 +101,32 @@
     };
     filterButtons.forEach((button) => button.addEventListener('click', () => filterProjects(button.dataset.filter)));
     filterProjects('all');
+  }
+
+  // 6. Modal pratinjau dokumen sertifikat di blog.html.
+  const certModal = document.getElementById('certModal');
+  if (certModal) {
+    certModal.addEventListener('show.bs.modal', (event) => {
+      const button = event.relatedTarget;
+      if (!button) return;
+      const title = button.getAttribute('data-cert-title') || 'Pratinjau Sertifikat';
+      const issuer = button.getAttribute('data-cert-issuer') || 'Penerbit';
+      const date = button.getAttribute('data-cert-date') || '';
+      const img = button.getAttribute('data-cert-img') || 'assets/img/logo.svg';
+
+      const titleEl = certModal.querySelector('#certModalLabel');
+      const issuerEl = certModal.querySelector('#certModalIssuer');
+      const dateEl = certModal.querySelector('#certModalMeta');
+      const imgEl = certModal.querySelector('#certModalImg');
+
+      if (titleEl) titleEl.textContent = title;
+      if (issuerEl) issuerEl.textContent = issuer.toUpperCase();
+      if (dateEl) dateEl.textContent = date ? `Diterbitkan: ${date} · Format dokumen lokal` : 'Format dokumen lokal';
+      if (imgEl) {
+        imgEl.src = img;
+        imgEl.alt = `Sertifikat ${title}`;
+      }
+    });
   }
 
   // 6. Salin email ke clipboard. Ganti alamat contoh di kontak.html.
